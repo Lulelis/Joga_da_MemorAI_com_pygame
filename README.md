@@ -1,75 +1,129 @@
-# MemorAI | Central de Auditoria
+<h1 align="center">🧠 MemorAI | Central de Auditoria</h1>
 
-Jogo da memória desenvolvido em Python e Pygame para a disciplina de Introdução a Algoritmos. O tema é o uso responsável da Inteligência Artificial no cotidiano.
+<p align="center"><strong>Um jogo da memória sobre Inteligência Artificial no cotidiano e uso responsável.</strong></p>
 
-## Integrantes
+<p align="center">
+  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-yellow" alt="Status: em desenvolvimento">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Pygame-jogo%202D-14B8A6" alt="Jogo Pygame 2D">
+  <img src="https://img.shields.io/badge/idioma-pt--BR-2ea44f" alt="Idioma: português brasileiro">
+  <img src="https://img.shields.io/badge/tabuleiro-4x4-8A63D2" alt="Tabuleiro 4 por 4">
+  <img src="https://img.shields.io/badge/pares-8-blueviolet" alt="Oito pares">
+  <img src="https://img.shields.io/badge/testes-pytest-0A9EDC" alt="Testes com pytest">
+</p>
 
-- Daniel Guerra Costa
-- Lucas Elias Gonçalves Peixoto
-- Nathália Ramalho Abranches de Araújo
-- Rafael de Alcântara Aguiar Cruz
+> ℹ️ **Sobre o projeto**<br>
+> MemorAI é um jogo da memória em que cada par relaciona um caso envolvendo Inteligência Artificial a uma ação responsável. A mecânica também inclui dicas de uma IA simulada, que pode errar.
 
-## Como jogar
+## 📌 Visão geral
 
-O tabuleiro tem 16 cartas embaralhadas, formando 8 pares. Cada par associa um caso relacionado à IA a uma ação responsável. O jogador seleciona duas cartas por vez e usa a memória para encontrar as relações corretas.
+| Característica | Descrição |
+|---|---|
+| 🎯 Tema | Aplicações e uso responsável da IA no cotidiano |
+| 🎮 Gênero | Jogo da memória temático |
+| 🧩 Tabuleiro | 16 cartas em uma grade 4x4, formando 8 pares |
+| 🖱️ Interação | Seleção de cartas pelo mouse |
+| ⏱️ Duração | Até 120 segundos por partida |
+| 🏁 Encerramento | Vitória ao achar todos os pares; derrota pelo tempo ou por 20 erros |
+| 🏆 Recorde | Melhor pontuação salva localmente em data/recorde.txt |
+| 👥 Equipe | 4 integrantes |
 
-### Regras
+## 🎓 Integrantes
 
-- Cada par correto vale 100 pontos.
-- Cada combinação incorreta desconta 10 pontos, sem deixar a pontuação negativa. As cartas incorretas ficam visíveis por cerca de 2,2 segundos antes de serem ocultadas.
-- A tecla H solicita uma dica depois que a primeira carta foi aberta. Há duas dicas por partida; cada uso desconta 25 pontos.
-- A dica representa uma IA simulada com 70% de chance de sugerir uma carta do par correto. Ela pode errar.
-- A partida termina quando todos os pares são encontrados, o tempo de 120 segundos acaba ou o jogador comete 20 erros.
-- A maior pontuação é salva em data/recorde.txt e aparece no indicador da partida.
+| Integrante |
+|---|
+| Daniel Guerra Costa |
+| Lucas Elias Gonçalves Peixoto |
+| Nathália Ramalho Abranches de Araújo |
+| Rafael de Alcântara Aguiar Cruz |
+
+## 🎲 Como jogar
+
+Investigue os casos: revele duas cartas e encontre a ação responsável que corresponde à situação de IA. Use a memória para formar os pares e leia a análise educativa após cada acerto.
+
+### Regras e pontuação
+
+| Elemento | Regra |
+|---|---|
+| ✅ Par correto | Mantém as cartas abertas e soma 100 pontos. |
+| ❌ Combinação incorreta | Conta um erro e desconta 10 pontos. As cartas ficam abertas por cerca de 2,2 segundos; a pontuação não fica negativa. |
+| 🤖 Dica da IA | Pressione H depois de abrir uma carta. A dica tem 70% de chance de apontar o par correto e pode errar. |
+| 💡 Limite de dicas | Cada partida permite duas dicas; cada uso desconta 25 pontos. |
+| ⏳ Tempo | A partida dura até 120 segundos. |
+| 🚨 Limite de erros | A partida termina ao atingir 20 combinações incorretas. |
+| 🏆 Vitória | Encontre todos os oito pares antes do encerramento. |
+| 💾 Recorde | Ao final, a pontuação é salva se superar o recorde anterior. |
 
 ### Controles
 
-- Mouse: selecionar uma carta.
-- H: pedir uma dica depois de abrir uma carta.
-- R: iniciar outra partida depois do resultado final.
-- Esc: sair.
+| Controle | Ação |
+|---|---|
+| 🖱️ Clique esquerdo | Abrir uma carta |
+| H | Solicitar uma dica após abrir a primeira carta |
+| R | Jogar novamente na tela de resultado |
+| Esc | Sair do jogo |
 
-## Organização do código
+## 🧠 Casos de auditoria
 
-- main.py inicia o jogo.
-- src/carta.py define o objeto Carta e a regra de combinação.
-- src/baralho.py cria e embaralha as cartas da partida.
-- src/partida.py concentra as regras, a pontuação, as dicas e o progresso.
-- src/jogo.py cria a janela Pygame, recebe os controles e desenha a interface.
-- src/dados.py lê e grava o recorde.
-- src/config.py guarda as configurações centrais.
-- tests/test_logica.py contém testes das regras de combinação e da partida.
-- docs/proposta.md registra a proposta do grupo.
+Os oito pares atuais tratam de confiabilidade de fontes, privacidade, vieses, golpes com voz clonada, saúde, transparência no uso de conteúdo, recomendações personalizadas e reconhecimento facial. Cada caso vem acompanhado por uma ação responsável e uma explicação educativa.
 
-## Requisitos
+Atualmente, esses casos estão definidos em src/baralho.py e são embaralhados em cada partida. Uma biblioteca maior de casos carregada de JSON está planejada como melhoria futura; ainda não faz parte desta versão.
 
-Python 3.12 ou compatível com a versão instalada do Pygame. As dependências estão em requirements.txt.
+## 🗂️ Organização do projeto
 
-## Instalação e execução
+| Arquivo ou pasta | Responsabilidade |
+|---|---|
+| main.py | Inicia a aplicação. |
+| src/carta.py | Define a classe Carta e o comportamento individual de cada carta. |
+| src/baralho.py | Cria os pares temáticos e embaralha as cartas. |
+| src/partida.py | Controla combinações, pontuação, erros, dicas e progresso. |
+| src/jogo.py | Abre a janela Pygame, processa eventos e desenha a interface. |
+| src/dados.py | Carrega e salva a pontuação recorde. |
+| src/config.py | Centraliza configurações e caminhos. |
+| data/recorde.txt | Guarda o recorde local. |
+| tests/test_logica.py | Testa combinações, partida, pontuação, vitória e dica simulada. |
+| docs/proposta.md | Registra a proposta e as regras planejadas para o jogo. |
 
-No Prompt de Comando do Windows, execute a partir da pasta raiz do repositório:
+## 🚀 Instalação e execução
 
-    python -m venv .venv
-    .venv\Scripts\activate.bat
-    python -m pip install -r requirements.txt
-    python main.py
+Use Python 3.12 e execute os comandos a partir da pasta raiz do repositório.
 
-No PowerShell, a ativação equivalente é:
+### Windows com ambiente virtual
 
-    .\.venv\Scripts\Activate.ps1
+No PowerShell:
 
-Em um ambiente Conda já criado, ative-o antes de instalar as dependências e iniciar o jogo:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py
+```
 
-    conda activate NOME_DO_AMBIENTE
-    python -m pip install -r requirements.txt
-    python main.py
+### Conda
 
-## Testes
+Ative o ambiente Conda escolhido e instale as dependências do projeto:
 
-Instale as dependências do requirements.txt e execute:
+```text
+conda activate NOME_DO_AMBIENTE
+python -m pip install -r requirements.txt
+python main.py
+```
 
-    python -m pytest
+## 🧪 Testes
 
-## Recursos e créditos
+Com o ambiente do projeto ativado, execute na raiz do repositório:
 
-O projeto utiliza Python e a biblioteca Pygame. A interface, as cartas e os elementos gráficos são desenhados pelo próprio código; não foram incorporados arquivos externos de imagem, fonte ou som. O repositório foi iniciado a partir do template de Pygame fornecido para o trabalho da disciplina.
+```text
+python -m pytest
+```
+
+## 📚 Documentação
+
+- [Proposta do jogo](docs/proposta.md)
+- [Dependências](requirements.txt)
+
+## 🙌 Recursos e créditos
+
+- **Tecnologia:** Python e biblioteca Pygame, listada em requirements.txt.
+- **Interface e cartas:** desenhadas pelo código; esta versão não incorpora imagens, fontes ou sons externos.
+- **Estrutura inicial:** template Pygame fornecido para o trabalho da disciplina.
