@@ -2,6 +2,7 @@
 
 from src.carta import Carta
 from src import partida as modulo_partida
+from src.baralho import Baralho
 from src.partida import Partida
 
 
@@ -14,6 +15,32 @@ def localizar_indice(partida, identificador, categoria):
     raise AssertionError(
         f"Carta do par {identificador}, categoria {categoria!r}, não encontrada."
     )
+
+
+def obter_ids_dos_pares(partida):
+    """Retorna os identificadores únicos dos pares sorteados na partida."""
+    return list(
+        dict.fromkeys(
+            carta.identificador for carta in partida.obter_cartas()
+        )
+    )
+
+
+def test_baralho_cria_oito_pares_com_dezesseis_cartas():
+    """Confere o tamanho do tabuleiro após sortear os pares do JSON."""
+    cartas = Baralho().obter_cartas()
+    identificadores = {carta.identificador for carta in cartas}
+
+    assert len(cartas) == 16
+    assert len(identificadores) == 8
+
+    for identificador in identificadores:
+        categorias = {
+            carta.categoria
+            for carta in cartas
+            if carta.identificador == identificador
+        }
+        assert categorias == {"Caso", "Ação responsável"}
 
 
 def test_cartas_combinam_quando_sao_do_mesmo_par_e_categorias_diferentes():
@@ -35,8 +62,13 @@ def test_cartas_nao_combinam_quando_sao_de_pares_diferentes():
 def test_acerto_atualiza_tentativas_pares_pontuacao_e_explicacao():
     """Registra o acerto e conserva a explicação correspondente ao par."""
     partida = Partida()
-    indice_caso = localizar_indice(partida, 1, "Caso")
-    indice_acao = localizar_indice(partida, 1, "Ação responsável")
+    identificador = obter_ids_dos_pares(partida)[0]
+    indice_caso = localizar_indice(partida, identificador, "Caso")
+    indice_acao = localizar_indice(
+        partida,
+        identificador,
+        "Ação responsável",
+    )
 
     assert partida.selecionar_carta(indice_caso) == "primeira"
     assert partida.selecionar_carta(indice_acao) == "acerto"
@@ -49,10 +81,20 @@ def test_acerto_atualiza_tentativas_pares_pontuacao_e_explicacao():
 def test_erro_reduz_pontos_e_pode_ser_resolvido_ocultando_as_cartas():
     """Conta um par incorreto e permite virar as duas cartas para baixo."""
     partida = Partida()
-    indice_caso_correto = localizar_indice(partida, 1, "Caso")
-    indice_acao_correta = localizar_indice(partida, 1, "Ação responsável")
-    indice_outro_caso = localizar_indice(partida, 2, "Caso")
-    indice_outra_acao = localizar_indice(partida, 3, "Ação responsável")
+    ids = obter_ids_dos_pares(partida)
+    id_correto, id_caso_errado, id_acao_errada = ids[:3]
+    indice_caso_correto = localizar_indice(partida, id_correto, "Caso")
+    indice_acao_correta = localizar_indice(
+        partida,
+        id_correto,
+        "Ação responsável",
+    )
+    indice_outro_caso = localizar_indice(partida, id_caso_errado, "Caso")
+    indice_outra_acao = localizar_indice(
+        partida,
+        id_acao_errada,
+        "Ação responsável",
+    )
 
     partida.selecionar_carta(indice_caso_correto)
     partida.selecionar_carta(indice_acao_correta)
@@ -76,7 +118,9 @@ def test_jogador_vence_ao_encontrar_todos_os_pares():
     """Reconhece a vitória após combinar os oito pares do baralho."""
     partida = Partida()
 
-    for identificador in range(1, 9):
+    identificadores = obter_ids_dos_pares(partida)
+
+    for identificador in identificadores:
         indice_caso = localizar_indice(partida, identificador, "Caso")
         indice_acao = localizar_indice(
             partida,
@@ -88,13 +132,14 @@ def test_jogador_vence_ao_encontrar_todos_os_pares():
         assert resultado == "acerto"
 
     assert partida.jogador_venceu() is True
-    assert partida.obter_pares_encontrados() == 8
+    assert partida.obter_pares_encontrados() == len(identificadores)
 
 
 def test_dica_simulada_pode_errar_e_informa_o_jogador(monkeypatch):
     """Confere que a dica pode apontar um caso incorreto e dá feedback."""
     partida = Partida()
-    indice_caso = localizar_indice(partida, 1, "Caso")
+    identificador = obter_ids_dos_pares(partida)[0]
+    indice_caso = localizar_indice(partida, identificador, "Caso")
     primeira_carta = partida.obter_cartas()[indice_caso]
     partida.selecionar_carta(indice_caso)
 
@@ -113,3 +158,36 @@ def test_dica_simulada_pode_errar_e_informa_o_jogador(monkeypatch):
     assert partida.obter_dicas_restantes() == 1
     assert partida.selecionar_carta(indice_sugerido) == "erro"
     assert "IA errou" in partida.obter_mensagem_feedback()
+
+
+def test_dica_correta_desconta_pontos_e_reduz_usos(monkeypatch):
+    """Confere o custo da dica quando a sugestão aponta o par correto."""
+    partida = Partida()
+    id_primeiro, id_segundo = obter_ids_dos_pares(partida)[:2]
+    indice_caso_1 = localizar_indice(partida, id_primeiro, "Caso")
+    indice_acao_1 = localizar_indice(
+        partida,
+        id_primeiro,
+        "Ação responsável",
+    )
+    indice_caso_2 = localizar_indice(partida, id_segundo, "Caso")
+
+    partida.selecionar_carta(indice_caso_1)
+    partida.selecionar_carta(indice_acao_1)
+    partida.selecionar_carta(indice_caso_2)
+
+    # Fixa o ramo correto e escolhe a carta correspondente ao segundo caso.
+    monkeypatch.setattr(modulo_partida.random, "random", lambda: 0.0)
+    monkeypatch.setattr(
+        modulo_partida.random,
+        "choice",
+        lambda opcoes: opcoes[0],
+    )
+
+    indice_sugerido = partida.pedir_dica()
+    carta_sugerida = partida.obter_cartas()[indice_sugerido]
+
+    assert carta_sugerida.identificador == id_segundo
+    assert partida.obter_pontuacao() == 75
+    assert partida.obter_dicas_restantes() == 1
+    assert partida.selecionar_carta(indice_sugerido) == "acerto"

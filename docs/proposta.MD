@@ -67,11 +67,11 @@ O jogo é organizado em classes e módulos: Carta representa uma carta; Baralho 
 
 ## 13. Escopo mínimo entregue
 
-A versão atual possui oito pares, interação por mouse, temporizador, pontuação, dicas simuladas, feedback temático, condição de vitória, derrotas por tempo ou limite de erros e persistência do recorde. Os casos estão definidos no código do baralho e são embaralhados a cada nova partida.
+A versão atual possui oito pares por partida, sorteados de um banco JSON com 16 casos, interação por mouse, temporizador, pontuação, dicas simuladas, feedback temático, condição de vitória, derrotas por tempo ou limite de erros e persistência do recorde. A cada nova partida, oito casos são sorteados sem repetição e as cartas são embaralhadas.
 
 ## 14. Melhorias futuras
 
-- Armazenar mais casos em um arquivo JSON e sortear um conjunto de pares para cada nova partida.
+- Ampliar o banco de casos e manter equilíbrio entre os temas sorteados.
 - Acrescentar sons e pequenas animações para acertos, erros e dicas.
 - Avaliar novos níveis ou modos de jogo depois da validação da versão mínima.
 

@@ -67,7 +67,7 @@ Investigue os casos: revele duas cartas e encontre a ação responsável que cor
 
 Os oito pares atuais tratam de confiabilidade de fontes, privacidade, vieses, golpes com voz clonada, saúde, transparência no uso de conteúdo, recomendações personalizadas e reconhecimento facial. Cada caso vem acompanhado por uma ação responsável e uma explicação educativa.
 
-Atualmente, esses casos estão definidos em src/baralho.py e são embaralhados em cada partida. Uma biblioteca maior de casos carregada de JSON está planejada como melhoria futura; ainda não faz parte desta versão.
+O banco data/casos.json contém 16 pares temáticos. A cada nova partida, o Baralho sorteia oito pares sem repetição, cria as cartas e embaralha o tabuleiro. Ao reiniciar com R, um novo sorteio é feito.
 
 ## 🗂️ Organização do projeto
 
@@ -75,12 +75,13 @@ Atualmente, esses casos estão definidos em src/baralho.py e são embaralhados e
 |---|---|
 | main.py | Inicia a aplicação. |
 | src/carta.py | Define a classe Carta e o comportamento individual de cada carta. |
-| src/baralho.py | Cria os pares temáticos e embaralha as cartas. |
+| src/baralho.py | Valida o banco JSON, sorteia os pares da partida e embaralha as cartas. |
 | src/partida.py | Controla combinações, pontuação, erros, dicas e progresso. |
 | src/jogo.py | Abre a janela Pygame, processa eventos e desenha a interface. |
 | src/dados.py | Carrega e salva a pontuação recorde. |
 | src/config.py | Centraliza configurações e caminhos. |
 | data/recorde.txt | Guarda o recorde local. |
+| data/casos.json | Banco de 16 casos temáticos usado para montar as partidas. |
 | tests/test_logica.py | Testa combinações, partida, pontuação, vitória e dica simulada. |
 | docs/proposta.md | Registra a proposta e as regras planejadas para o jogo. |
 

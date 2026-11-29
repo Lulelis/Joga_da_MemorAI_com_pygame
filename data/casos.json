@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "tema": "confiabilidade",
+    "caso": "Na apresentação, a IA inventa um artigo com DOI falso.",
+    "acao_responsavel": "Confirme o DOI em uma base acadêmica.",
+    "explicacao": "Modelos podem criar referências plausíveis que não existem. Procure título, autores e DOI em um catálogo acadêmico."
+  },
+  {
+    "id": 2,
+    "tema": "privacidade",
+    "caso": "App de avatar pede acesso a todos os contatos.",
+    "acao_responsavel": "Negue o acesso que não é necessário.",
+    "explicacao": "Acesso excessivo pode expor também os dados de outras pessoas. Prefira permissões mínimas e confira as opções do aplicativo."
+  },
+  {
+    "id": 3,
+    "tema": "justiça",
+    "caso": "Filtro de currículos rebaixa quem pausou a carreira.",
+    "acao_responsavel": "Audite os critérios e permita revisão humana.",
+    "explicacao": "Históricos de contratação podem reproduzir discriminação. Avalie impactos por grupo e permita contestar decisões."
+  },
+  {
+    "id": 4,
+    "tema": "segurança financeira",
+    "caso": "Uma voz clonada pede Pix urgente fingindo ser seu chefe.",
+    "acao_responsavel": "Confirme o pedido por um canal conhecido.",
+    "explicacao": "Áudios podem imitar pessoas conhecidas. Antes de transferir dinheiro, ligue para um contato salvo ou confirme pessoalmente."
+  },
+  {
+    "id": 5,
+    "tema": "saúde",
+    "caso": "Chatbot diz que dor no peito é apenas ansiedade.",
+    "acao_responsavel": "Busque avaliação profissional para sintoma grave.",
+    "explicacao": "Um chatbot não examina a pessoa nem substitui um profissional. Sintomas graves exigem atendimento adequado."
+  },
+  {
+    "id": 6,
+    "tema": "transparência acadêmica",
+    "caso": "Aluno entrega texto de IA como se fosse todo seu.",
+    "acao_responsavel": "Declare o apoio da IA e revise as fontes.",
+    "explicacao": "Informar o uso de ferramentas evita falsa autoria. A revisão ajuda a corrigir erros e mantém o aluno responsável pelo trabalho."
+  },
+  {
+    "id": 7,
+    "tema": "recomendação",
+    "caso": "Feed repete vídeos e esconde opiniões diferentes.",
+    "acao_responsavel": "Busque fontes diversas e ajuste recomendações.",
+    "explicacao": "Sistemas de recomendação selecionam o que aparece na tela. Consultar fontes diferentes ajuda a reduzir uma visão limitada."
+  },
+  {
+    "id": 8,
+    "tema": "identificação biométrica",
+    "caso": "Reconhecimento facial barra morador por engano.",
+    "acao_responsavel": "Faça conferência humana e permita contestação.",
+    "explicacao": "Identificações automáticas podem falhar. A decisão não deve ser tratada como prova única, e a pessoa precisa poder contestá-la."
+  },
+  {
+    "id": 9,
+    "tema": "segurança de assistentes",
+    "caso": "E-mail malicioso tenta enviar planilha pela IA.",
+    "acao_responsavel": "Revise permissões e confirme cada envio manualmente.",
+    "explicacao": "Uma instrução escondida no conteúdo de um e-mail pode manipular um assistente conectado. Limite o acesso e confirme ações sensíveis."
+  },
+  {
+    "id": 10,
+    "tema": "desinformação",
+    "caso": "Imagem de enchente por IA circula como alerta real.",
+    "acao_responsavel": "Confira a origem e consulte comunicados oficiais.",
+    "explicacao": "Imagens sintéticas podem parecer registros verdadeiros. Antes de compartilhar um alerta, confira fontes oficiais e a data da imagem."
+  },
+  {
+    "id": 11,
+    "tema": "inclusão linguística",
+    "caso": "Assistente de voz falha com sotaque regional.",
+    "acao_responsavel": "Ofereça alternativa e teste com públicos diversos.",
+    "explicacao": "Dados pouco representativos podem prejudicar alguns sotaques. Meça as falhas com grupos diversos e mantenha outras formas de acesso."
+  },
+  {
+    "id": 12,
+    "tema": "segurança de software",
+    "caso": "Código da IA expõe chave secreta no projeto público.",
+    "acao_responsavel": "Proteja a chave e revise o código antes de publicar.",
+    "explicacao": "Código compartilhado pode expor credenciais. Revise o que foi gerado e armazene chaves fora dos arquivos públicos do projeto."
+  },
+  {
+    "id": 13,
+    "tema": "moderação e inclusão",
+    "caso": "Filtro apaga poema em dialeto e o marca como ofensivo.",
+    "acao_responsavel": "Permita recurso humano e avalie diferentes dialetos.",
+    "explicacao": "Um filtro pode interpretar linguagem fora dos exemplos como abuso. Revisão e testes linguísticos ajudam a evitar exclusões injustas."
+  },
+  {
+    "id": 14,
+    "tema": "transparência",
+    "caso": "Chatbot se apresenta como funcionário da empresa.",
+    "acao_responsavel": "Identifique o chatbot e ofereça contato humano.",
+    "explicacao": "As pessoas precisam saber quando conversam com uma automação e como solicitar atendimento de alguém da equipe."
+  },
+  {
+    "id": 15,
+    "tema": "representatividade",
+    "caso": "Gerador de imagens retrata só homens como engenheiros.",
+    "acao_responsavel": "Revise as representações e varie os exemplos.",
+    "explicacao": "Resultados podem repetir estereótipos dos dados. Avalie quem aparece nas imagens e corrija materiais que reforcem exclusões."
+  },
+  {
+    "id": 16,
+    "tema": "segurança doméstica",
+    "caso": "Fechadura inteligente abre ao ouvir uma voz gravada.",
+    "acao_responsavel": "Exija uma segunda confirmação para destrancar.",
+    "explicacao": "Reconhecimento de voz pode ser imitado. Ações físicas sensíveis precisam de autenticação adicional, como código ou confirmação no celular."
+  }
+]
