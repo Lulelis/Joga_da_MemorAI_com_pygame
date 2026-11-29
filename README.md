@@ -1,91 +1,75 @@
-# Nome do Jogo
+# MemorAI | Central de Auditoria
 
-Projeto final da disciplina de Introdução a Algoritmos/Programação, desenvolvido com Python e Pygame.
+Jogo da memória desenvolvido em Python e Pygame para a disciplina de Introdução a Algoritmos. O tema é o uso responsável da Inteligência Artificial no cotidiano.
 
-Este repositório é um template para os grupos da disciplina. A proposta é começar com uma base funcional e evoluir o jogo ao longo do semestre.
+## Integrantes
 
-## Integrantes do grupo
+- Daniel Guerra Costa
+- Lucas Elias Gonçalves Peixoto
+- Nathália Ramalho Abranches de Araújo
+- Rafael de Alcântara Aguiar Cruz
 
-- Nome do integrante 1
-- Nome do integrante 2
-- Nome do integrante 3
-- Nome do integrante 4
+## Como jogar
 
-## Estrutura do projeto
+O tabuleiro tem 16 cartas embaralhadas, formando 8 pares. Cada par associa um caso relacionado à IA a uma ação responsável. O jogador seleciona duas cartas por vez e usa a memória para encontrar as relações corretas.
 
-- `main.py`: ponto de entrada da aplicação.
-- `src/`: código-fonte principal do jogo (loop, regras, sprites e dados).
-- `assets/`: imagens, fontes e sons.
-- `data/`: arquivos persistentes (recorde/ranking).
-- `tests/`: testes unitários com `pytest`.
-- `docs/`: documentação do projeto, incluindo proposta inicial.
+### Regras
 
-## Descrição do jogo
+- Cada par correto vale 100 pontos.
+- Cada combinação incorreta desconta 10 pontos, sem deixar a pontuação negativa. As cartas incorretas ficam visíveis por cerca de 2,2 segundos antes de serem ocultadas.
+- A tecla H solicita uma dica depois que a primeira carta foi aberta. Há duas dicas por partida; cada uso desconta 25 pontos.
+- A dica representa uma IA simulada com 70% de chance de sugerir uma carta do par correto. Ela pode errar.
+- A partida termina quando todos os pares são encontrados, o tempo de 120 segundos acaba ou o jogador comete 20 erros.
+- A maior pontuação é salva em data/recorde.txt e aparece no indicador da partida.
 
-Descreva brevemente a ideia principal do jogo.
+### Controles
 
-Exemplo:
+- Mouse: selecionar uma carta.
+- H: pedir uma dica depois de abrir uma carta.
+- R: iniciar outra partida depois do resultado final.
+- Esc: sair.
 
-> O jogo consiste em controlar um personagem que deve coletar moedas e evitar obstáculos. O jogador ganha pontos ao coletar itens e perde vidas ao colidir com obstáculos. A partida termina quando o tempo acaba ou quando o jogador perde todas as vidas.
+## Organização do código
 
-## Objetivo do jogador
+- main.py inicia o jogo.
+- src/carta.py define o objeto Carta e a regra de combinação.
+- src/baralho.py cria e embaralha as cartas da partida.
+- src/partida.py concentra as regras, a pontuação, as dicas e o progresso.
+- src/jogo.py cria a janela Pygame, recebe os controles e desenha a interface.
+- src/dados.py lê e grava o recorde.
+- src/config.py guarda as configurações centrais.
+- tests/test_logica.py contém testes das regras de combinação e da partida.
+- docs/proposta.md registra a proposta do grupo.
 
-Explique o que o jogador precisa fazer para vencer ou avançar no jogo.
+## Requisitos
 
-Exemplo:
+Python 3.12 ou compatível com a versão instalada do Pygame. As dependências estão em requirements.txt.
 
-> O objetivo é coletar a maior quantidade possível de itens antes que o tempo acabe, evitando colisões com os obstáculos.
+## Instalação e execução
 
-## Regras do jogo
+No Prompt de Comando do Windows, execute a partir da pasta raiz do repositório:
 
-Liste as principais regras do jogo.
+    python -m venv .venv
+    .venv\Scripts\activate.bat
+    python -m pip install -r requirements.txt
+    python main.py
 
-Exemplo:
+No PowerShell, a ativação equivalente é:
 
-- O jogador se movimenta usando as setas do teclado.
-- Cada item coletado aumenta a pontuação.
-- Colidir com um obstáculo reduz a quantidade de vidas.
-- A partida termina quando o jogador perde todas as vidas ou quando o tempo acaba.
+    .\.venv\Scripts\Activate.ps1
 
-## Controles
+Em um ambiente Conda já criado, ative-o antes de instalar as dependências e iniciar o jogo:
 
-Informe as teclas ou comandos utilizados no jogo.
+    conda activate NOME_DO_AMBIENTE
+    python -m pip install -r requirements.txt
+    python main.py
 
-Exemplo:
+## Testes
 
-- Seta para cima: mover para cima
-- Seta para baixo: mover para baixo
-- Seta para esquerda: mover para esquerda
-- Seta para direita: mover para direita
-- Espaço: realizar ação
-- ESC: sair do jogo
+Instale as dependências do requirements.txt e execute:
 
-## Como executar o projeto
+    python -m pytest
 
-### 1. Clonar o repositório
+## Recursos e créditos
 
-```bash
-git clone LINK_DO_REPOSITORIO
-cd NOME_DA_PASTA
-pip install -r requirements.txt
-python main.py
-```
-
-## Como executar os testes
-
-```bash
-python -m pytest
-```
-
-## Checklist mínimo para entrega
-
-- Preencher este README com nome final, descrição real, regras e controles do jogo.
-- Atualizar `docs/proposta.MD` com a proposta do grupo.
-- Garantir que o jogo executa com `python main.py`.
-- Garantir que os testes passam com `pytest`.
-
-## Observações para os alunos
-
-- Mantenham o código organizado em módulos pequenos e com responsabilidade clara.
-- Comentem partes importantes da lógica, principalmente regras do jogo.
-- Registrem decisões técnicas no README do grupo ao longo do desenvolvimento.
+O projeto utiliza Python e a biblioteca Pygame. A interface, as cartas e os elementos gráficos são desenhados pelo próprio código; não foram incorporados arquivos externos de imagem, fonte ou som. O repositório foi iniciado a partir do template de Pygame fornecido para o trabalho da disciplina.

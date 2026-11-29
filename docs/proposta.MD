@@ -1,127 +1,80 @@
-# Proposta Inicial do Jogo
+# Proposta do jogo MemorAI
 
-Este documento deve ser preenchido pelo grupo na etapa inicial do projeto.
+## 1. Nome do jogo
 
-A proposta deve apresentar uma ideia simples, clara e viável para ser desenvolvida com **Python e Pygame** dentro do prazo disponível. Consulte o enunciado publicado no Canvas para conhecer o eixo temático e as orientações vigentes.
+MemorAI | Central de Auditoria.
 
-## 1. Nome provisório do jogo
+## 2. Integrantes
 
-Informe o nome provisório do jogo.
+- Daniel Guerra Costa
+- Lucas Elias Gonçalves Peixoto
+- Nathália Ramalho Abranches de Araújo
+- Rafael de Alcântara Aguiar Cruz
 
-**Nome:**
+## 3. Tema
 
->  🤖 Memor*AI* - *Uso responsável da Inteligência Artificial*.
+Inteligência Artificial no cotidiano, com foco na confiabilidade dos sistemas inteligentes e no uso responsável da IA.
 
-## 2. Integrantes do grupo
-
-- Nome 1: Daniel Guerra Costa 
-- Nome 2: Lucas Elias Gonçalves Peixoto
-- Nome 3: Nathália Ramalho Abranches de Araújo
-- Nome 4: Rafael de Alcântara Aguiar Cruz
-
-
-## 3. Tema escolhido
-
-Indique qual tema específico o grupo escolheu **dentro do eixo temático definido no enunciado**.
-
-**Tema:**
-
-> Confiabilidade de sistemas inteligentes e uso responsável da Inteligência Artificial.
-
-**Como esse tema se relaciona com o jogo?** Explique brevemente (2 a 4 linhas) como ele aparecerá nos objetivos, nas regras ou nos desafios, e não apenas nas imagens ou no cenário.
-
-> O jogador deverá assoicar situações envolvendo Inteligência Artificial a práticas de uso responsável. Além disso, poderá utilizar dicas fornecidas por uma IA simulada, que nem sempre serão corretas, incentivando a reflexão sobre os limites da confiança em sistemas inteligentes.
+O tema faz parte da mecânica principal: o jogador relaciona situações de uso da IA a ações responsáveis. Uma dica simulada também pode errar, incentivando o jogador a avaliar criticamente a recomendação recebida.
 
 ## 4. Tipo de jogo
 
-Indique o estilo do jogo. Exemplos: desviar de obstáculos, coleta de itens, labirinto, perguntas e respostas, memória, Pong, Snake, Breakout, corrida ou sobrevivência simples.
+Jogo da memória com pares temáticos de caso e ação responsável.
 
-**Tipo escolhido:**
+## 5. Descrição
 
-> *Jogo da Memória*.
+O tabuleiro apresenta 16 cartas viradas para baixo, organizadas em 8 pares. Cada par combina um caso cotidiano envolvendo Inteligência Artificial com uma resposta responsável. O jogador revela duas cartas por vez, interpreta os textos e tenta encontrar a relação correta. Os casos abordam confiabilidade de informações, privacidade, vieses, golpes com voz clonada, saúde, transparência no uso de conteúdo, recomendações e reconhecimento facial.
 
-## 5. Descrição geral do jogo
+## 6. Objetivo
 
-Explique, em poucas linhas, como o jogo funcionará. O que aparece na tela? O que o jogador controla? O que ele precisa fazer e quais desafios encontrará?
+Encontrar os oito pares antes que o tempo acabe ou que o limite de erros seja atingido, buscando uma pontuação alta e usando poucas dicas.
 
-**Descrição:**
+## 7. Regras
 
-> O jogo apresenta um tabuleiro contendo cartas viradas para baixo. O jogador deverá contrar pares formados por situações relacionadas ao uso de inteligência Artificial e seus respectivos princípios de uso responsável. Algumas partidas permitirão o uso de dicas fornecidas por uma IA simulada, que pode acertar ou errar suas recomendações;
-
-## 6. Objetivo do jogador
-
-Descreva o objetivo principal. Por exemplo: coletar itens, sobreviver por determinado tempo, chegar ao final de um percurso ou completar desafios.
-
-**Objetivo:**
-
-> Encontrar todos os pares corretos utilizando o menor número possível de tentativas, erros e dicas.
-
-## 7. Regras principais
-
-Liste até cinco regras que expliquem o funcionamento do jogo. Exemplos: o jogador começa com três vidas; acertos somam pontos; colisões retiram vidas.
-
-- Regra 1: O jogador inicia a partida com uma quantidade limitada de dicas
-- Regra 2: Apenas duas cartas podem permanecer abertas por vez
-- Regra 3: Pares corretos permanecem visíveis
-- Regra 4:Pares incorretos são ocultados novamente.
-- Regra 5:O uso de dicas reduz a pontuação final.
+1. Cada partida embaralha as 16 cartas, que formam oito pares.
+2. O jogador seleciona as cartas com o mouse. Cada par correto permanece visível e vale 100 pontos.
+3. Uma combinação incorreta conta como erro, desconta 10 pontos e deixa as cartas abertas por aproximadamente 2,2 segundos antes de ocultá-las. A pontuação não fica abaixo de zero.
+4. A tecla H solicita uma dica depois da abertura da primeira carta. Há duas dicas por partida; cada uso desconta 25 pontos.
+5. A dica é uma simulação: há 70% de chance de sugerir a outra carta do par e 30% de chance de indicar uma carta incorreta.
+6. A partida dura até 120 segundos e termina também quando todos os pares forem encontrados ou quando forem cometidos 20 erros.
+7. O recorde é salvo em arquivo local e carregado nas partidas seguintes.
 
 ## 8. Condição de vitória
 
-Explique como o jogador vence ou conclui a partida. Exemplos: alcançar uma pontuação, finalizar uma fase ou completar todas as tarefas.
+Encontrar os oito pares antes de o tempo acabar e antes de atingir 20 erros.
 
-**Condição de vitória:**
+## 9. Condições de derrota e encerramento
 
-> A partida é vencida quando todos os pares forem encontrados.
+O jogador perde quando o tempo de 120 segundos acaba ou ao atingir 20 combinações incorretas. A partida é concluída com vitória quando todos os pares são encontrados. A tela final mostra o resultado e a pontuação; R inicia outra partida e Esc encerra o jogo.
 
-## 9. Condição de derrota ou encerramento
+## 10. Elementos e informações da tela
 
-Explique quando a partida termina ou como o jogador perde. Exemplos: esgotar as vidas, acabar o tempo ou atingir o limite de erros.
+- Cartas de caso e de ação responsável.
+- Pontuação atual, tempo restante, pares encontrados, tentativas, erros, dicas restantes e recorde.
+- Destaque visual para a carta sugerida pela dica simulada.
+- Feedback textual sobre acertos, erros e dicas, além da explicação educativa do par encontrado.
 
-**Condição de derrota ou encerramento:**
+## 11. Controles
 
-> A partida termina quando o tempo acabar ou quando o jogador atingir o limite de erros definido para a fase.
+- Mouse: abrir cartas.
+- H: solicitar uma dica após abrir a primeira carta.
+- R: iniciar outra partida quando a tela de resultado estiver aberta.
+- Esc: sair.
 
-## 10. Elementos previstos no jogo
+## 12. Organização planejada e conceitos de programação
 
-Descreva brevemente os elementos mais importantes, sem precisar detalhar a implementação.
+O jogo é organizado em classes e módulos: Carta representa uma carta; Baralho cria, guarda e embaralha as cartas; Partida mantém as regras e o progresso; jogo.py controla a janela e o loop do Pygame; dados.py lê e grava o recorde. A lista de objetos Carta representa o tabuleiro, e os identificadores relacionam as duas cartas de cada par.
 
-- **Personagem ou elemento principal: > O jogador representado por um cursor de seleção.**
+## 13. Escopo mínimo entregue
 
-- **Obstáculos ou desafios:Tempo limitado, erros de combinação e dicas imprecisas fornecidas pela IA.**
+A versão atual possui oito pares, interação por mouse, temporizador, pontuação, dicas simuladas, feedback temático, condição de vitória, derrotas por tempo ou limite de erros e persistência do recorde. Os casos estão definidos no código do baralho e são embaralhados a cada nova partida.
 
-- **Itens ou objetos de interação (se houver):Cartas contendo situações e princípios relacionados ao uso responsável da IA.**
+## 14. Melhorias futuras
 
-- **Pontuação, vidas, tempo ou progresso:Pontuação, tempo restante, pares encontrados, erros cometidos e dicas restantes.**
+- Armazenar mais casos em um arquivo JSON e sortear um conjunto de pares para cada nova partida.
+- Acrescentar sons e pequenas animações para acertos, erros e dicas.
+- Avaliar novos níveis ou modos de jogo depois da validação da versão mínima.
 
-## 11. Controles previstos
+## 15. Recursos e créditos
 
-Informe como o jogador vai interagir com o jogo (por exemplo, setas para movimentar, espaço para agir ou mouse para selecionar).
-
-**Controles:**
-
-> Mouse para selecionar cartas e tecla H para solicitar ajuda da IA.
-
-## 12. Principais dificuldades esperadas
-
-Cite até três dificuldades que o grupo espera enfrentar. Exemplos: movimentação, colisões, controle de tempo, testes ou uso do GitHub.
-
-- Dificuldade 1: Implementar a lógica de comparação dos pares
-- Dificuldade 2: Controlar o tempo e a pontuação da partida.
-- Dificuldade 3:Desenvolver o sistema de dicas com chance de erro.
-
-## 13. Escopo mínimo para a entrega final
-
-Descreva a **versão mais simples que já seria jogável**, com as interações e regras essenciais. Evite planejar funcionalidades demais.
-
-**Escopo mínimo:**
-
-> Implementar um jogo da memória contendo pelos menos oito pares de cartas, sistemas de pontuação, temporizador, detecção de vitória e derrota, registro de recorde em arquivo e uma mecânica básica de dicas fornecidas pela IA simulada.
-
-## 14. Possíveis melhorias, caso haja tempo
-
-Liste até três funcionalidades extras para implementar somente depois que a versão mínima estiver funcionando. Exemplos: sons, fases, ranking, animações ou menu inicial.
-
-- Melhoria 1: Inclusão de múltiplas fases
-- Melhoria 2: Sistema de ranking local
-- Melhoria 3: Sons e animações para acertos e erros;
+O projeto utiliza Python e a biblioteca Pygame. A interface e as cartas são desenhadas pelo código; não foram incorporados arquivos externos de imagem, fonte ou som. O desenvolvimento começou a partir do template de Pygame fornecido para o trabalho da disciplina.
